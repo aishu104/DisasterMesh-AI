@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from __future__ import annotations
 
 import json
@@ -50,6 +51,16 @@ app = FastAPI(
     description="Collaborative Offline-First Disaster Management Network API",
     version="1.1.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://disastermeshai.vercel.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 raw_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
